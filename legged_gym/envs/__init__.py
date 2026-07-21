@@ -49,3 +49,30 @@ task_registry.register( "anymal_c_flat", Anymal, AnymalCFlatCfg(), AnymalCFlatCf
 task_registry.register( "anymal_b", Anymal, AnymalBRoughCfg(), AnymalBRoughCfgPPO() )
 task_registry.register( "a1", LeggedRobot, A1RoughCfg(), A1RoughCfgPPO() )
 task_registry.register( "cassie", Cassie, CassieRoughCfg(), CassieRoughCfgPPO() )
+
+# SRU fixed-window smoke-test task
+from legged_gym.envs.anymal_c.flat.anymal_c_flat_sru_config import (
+    AnymalCFlatSRUCfg,
+    AnymalCFlatSRUCfgPPO,
+)
+
+task_registry.register(
+    "anymal_c_flat_sru",
+    Anymal,
+    AnymalCFlatSRUCfg(),
+    AnymalCFlatSRUCfgPPO(),
+)
+
+# ANYmal ten-frame SRU task
+from legged_gym.envs.anymal_c.flat.anymal_c_history import AnymalHistory
+from legged_gym.envs.anymal_c.flat.anymal_c_flat_sru10_config import (
+    AnymalCFlatSRU10Cfg,
+    AnymalCFlatSRU10CfgPPO,
+)
+
+task_registry.register(
+    "anymal_c_flat_sru10",
+    AnymalHistory,
+    AnymalCFlatSRU10Cfg(),
+    AnymalCFlatSRU10CfgPPO(),
+)
