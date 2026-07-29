@@ -104,3 +104,19 @@ task_registry.register(
     RotunbotTargetSRULHCfgPPO(),
 )
 
+# Rotunbot depth-camera task
+from .rotunbot.target_point.rotunbot_target_depth import (
+    RotunbotTargetDepth,
+)
+from .rotunbot.target_point.rotunbot_target_depth_config import (
+    RotunbotTargetDepthCfg,
+    RotunbotTargetDepthCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_depth",
+    RotunbotTargetDepth,
+    RotunbotTargetDepthCfg(),
+    RotunbotTargetDepthCfgPPO(),
+)
+

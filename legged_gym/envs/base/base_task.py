@@ -52,9 +52,16 @@ class BaseTask():
         else:
             self.device = 'cpu'
 
-        # graphics device for rendering, -1 for no rendering
+        # Camera tensors still require a graphics device in headless mode.
+        depth_cfg = getattr(cfg, "depth", None)
+        self.use_camera = bool(
+            depth_cfg is not None
+            and getattr(depth_cfg, "use_camera", False)
+        )
+
         self.graphics_device_id = self.sim_device_id
-        if self.headless == True:
+
+        if self.headless and not self.use_camera:
             self.graphics_device_id = -1
 
         self.num_envs = cfg.env.num_envs
