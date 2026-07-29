@@ -76,3 +76,31 @@ task_registry.register(
     AnymalCFlatSRU10Cfg(),
     AnymalCFlatSRU10CfgPPO(),
 )
+
+# Rotunbot target-point tasks
+from .rotunbot.target_point.rotunbot_target_lh import (
+    RotunbotTargetLH,
+)
+from .rotunbot.target_point.rotunbot_target_lh_config import (
+    RotunbotTargetLHCfg,
+    RotunbotTargetLHCfgPPO,
+)
+from .rotunbot.target_point.rotunbot_target_sru_lh_config import (
+    RotunbotTargetSRULHCfg,
+    RotunbotTargetSRULHCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_lh",
+    RotunbotTargetLH,
+    RotunbotTargetLHCfg(),
+    RotunbotTargetLHCfgPPO(),
+)
+
+task_registry.register(
+    "rotunbot_target_sru_lh",
+    RotunbotTargetLH,
+    RotunbotTargetSRULHCfg(),
+    RotunbotTargetSRULHCfgPPO(),
+)
+
