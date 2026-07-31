@@ -120,3 +120,34 @@ task_registry.register(
     RotunbotTargetDepthCfgPPO(),
 )
 
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru import (
+    RotunbotTargetPaperSRU,
+)
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_config import (
+    RotunbotTargetPaperSRUCfg,
+    RotunbotTargetPaperSRUCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru",
+    RotunbotTargetPaperSRU,
+    RotunbotTargetPaperSRUCfg(),
+    RotunbotTargetPaperSRUCfgPPO(),
+)
+
+# BEGIN ROTUNBOT PAPER SRU SCENE EVAL
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_eval import (
+    RotunbotTargetPaperSRUEval,
+)
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_eval_config import (
+    RotunbotTargetPaperSRUEvalCfg,
+    RotunbotTargetPaperSRUEvalCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru_scene_eval",
+    RotunbotTargetPaperSRUEval,
+    RotunbotTargetPaperSRUEvalCfg(),
+    RotunbotTargetPaperSRUEvalCfgPPO(),
+)
+# END ROTUNBOT PAPER SRU SCENE EVAL
