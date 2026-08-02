@@ -1,20 +1,24 @@
 """Configuration for the Rotunbot depth-camera task."""
 
-from .rotunbot_target_lh_config import (
-    RotunbotTargetLHCfg,
-    RotunbotTargetLHCfgPPO,
+from .rotunbot_target_sru_lh_config import (
+    RotunbotTargetSRULHCfg,
+    RotunbotTargetSRULHCfgPPO,
 )
 
 
-class RotunbotTargetDepthCfg(RotunbotTargetLHCfg):
+class RotunbotTargetDepthCfg(RotunbotTargetSRULHCfg):
     """Rotunbot task with a forward-facing depth camera."""
 
-    class env(RotunbotTargetLHCfg.env):
-        # Start with one environment. Increase only after validation.
+    class env(RotunbotTargetSRULHCfg.env):
         num_envs = 16
 
     class depth:
         use_camera = True
+
+        # Keep the existing single-camera mode as the default so existing
+        # depth tasks and checkpoints continue to use their original tensor
+        # layout. Paper-SRU overrides this to two cameras.
+        num_cameras = 1
 
         width = 128
         height = 72
@@ -23,32 +27,54 @@ class RotunbotTargetDepthCfg(RotunbotTargetLHCfg):
         near_plane = 0.10
         far_plane = 4.00
 
+        # Verified from Rotunbot.urdf: base_link is the fixed internal frame;
+        # link1 is the continuously rolling outer shell and must not be used.
         mount_body = "base_link"
-
-        # Local camera position relative to base_link.
+        parent_body_name = mount_body
         position = [0.46, 0.0, 0.08]
-
-        # Use the orientation selected by the standalone smoke test.
-        # Supported values:
-        # identity
-        # pitch_negative_90
-        # pitch_positive_90
-        # yaw_180
+        # New pose settings use metres and degrees. rotation_name remains as a
+        # legacy fallback for out-of-tree configurations.
+        rpy_deg = [0.0, 0.0, 0.0]
         rotation_name = "identity"
+
+        # The side mount-face centres are measured directly from
+        # resources/robots/Rotunbot/meshes/base_link.STL.
+        baseline_m = 0.6810
+        baseline_source = (
+            "Rotunbot_base_link.STL_symmetric_side_mount_faces"
+        )
+        baseline_verified_from_urdf = False
+        baseline_verified_from_stl = True
+        baseline_tolerance_m = 1e-4
+
+        left_position = [0.0, 0.3405, 0.0]
+        right_position = [0.0, -0.3405, 0.0]
+        left_rpy_deg = [0.0, 0.0, 0.0]
+        right_rpy_deg = [0.0, 0.0, 0.0]
 
         use_collision_geometry = True
 
         update_interval = 2
         history_length = 3
 
+        camera_dropout_enabled = False
+        camera_dropout_probability = 0.05
+
+        save_debug_images = False
+        debug_save_interval = 100
+
 
 class RotunbotTargetDepthCfgPPO(
-    RotunbotTargetLHCfgPPO
+    RotunbotTargetSRULHCfgPPO
 ):
-    """Temporary PPO configuration for environment validation."""
+    """Trainable PPO configuration for the depth-camera task."""
 
-    class runner(RotunbotTargetLHCfgPPO.runner):
+    class runner(RotunbotTargetSRULHCfgPPO.runner):
+        policy_class_name = "ActorCriticSRULH"
+        algorithm_class_name = "PPO"
+
         experiment_name = "rotunbot_target_depth"
-        run_name = "camera_environment_smoke"
-        num_steps_per_env = 24
+        run_name = "sru_depth_environment_smoke"
+
+        num_steps_per_env = 8
         max_iterations = 1

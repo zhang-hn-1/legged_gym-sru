@@ -1,0 +1,17 @@
+source_path=/root/autodl-tmp/legged_workspace/legged_gym/evaluation_results/official_maze_generator_smoke/maze_seed3_difficulty0.50.npz
+output_path=/root/autodl-tmp/legged_workspace/legged_gym/evaluation_results/official_maze_generator_smoke/maze_seed3_difficulty0.50_mesh.npz
+height_field_shape=(300, 300)
+horizontal_scale=0.1
+vertical_scale=0.005
+vertices_shape=(90000, 3)
+vertices_dtype=float32
+triangles_shape=(178802, 3)
+triangles_dtype=uint32
+triangle_index_min=0
+triangle_index_max=89999
+mesh_min_xyz=(-15.000000,-15.000000,-2.240000)
+mesh_max_xyz=(14.900000,14.900000,2.215000)
+minimum_double_area=0.009999695234
+vertices_bytes=1080000
+triangles_bytes=2145624
+official_maze_triangle_mesh=PASS

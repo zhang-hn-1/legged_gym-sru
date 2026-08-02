@@ -151,3 +151,62 @@ task_registry.register(
     RotunbotTargetPaperSRUEvalCfgPPO(),
 )
 # END ROTUNBOT PAPER SRU SCENE EVAL
+
+# BEGIN ROTUNBOT PAPER SRU MAZE
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_maze import (
+    RotunbotTargetPaperSRUMaze,
+)
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_maze_config import (
+    RotunbotTargetPaperSRUMazeCfg,
+    RotunbotTargetPaperSRUMazeCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru_maze_smoke",
+    RotunbotTargetPaperSRUMaze,
+    RotunbotTargetPaperSRUMazeCfg(),
+    RotunbotTargetPaperSRUMazeCfgPPO(),
+)
+# END ROTUNBOT PAPER SRU MAZE
+
+# BEGIN ROTUNBOT PAPER SRU MAZE 64
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_maze_64_config import (
+    RotunbotTargetPaperSRUMaze64Cfg,
+    RotunbotTargetPaperSRUMaze64CfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru_maze_64_fixed",
+    RotunbotTargetPaperSRUMaze,
+    RotunbotTargetPaperSRUMaze64Cfg(),
+    RotunbotTargetPaperSRUMaze64CfgPPO(),
+)
+# END ROTUNBOT PAPER SRU MAZE 64
+
+# BEGIN ROTUNBOT PAPER SRU MAZE STABLE (STAGE 1)
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_maze_stable_config import (
+    RotunbotTargetPaperSRUMazeStableCfg,
+    RotunbotTargetPaperSRUMazeStableCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru_maze_stable_32",
+    RotunbotTargetPaperSRUMaze,
+    RotunbotTargetPaperSRUMazeStableCfg(),
+    RotunbotTargetPaperSRUMazeStableCfgPPO(),
+)
+# END ROTUNBOT PAPER SRU MAZE STABLE (STAGE 1)
+
+# BEGIN ROTUNBOT PAPER SRU MAZE SRU REWARD BASELINE
+from legged_gym.envs.rotunbot.target_point.rotunbot_target_paper_sru_maze_sru_reward_config import (
+    RotunbotTargetPaperSRUMazeSRURewardCfg,
+    RotunbotTargetPaperSRUMazeSRURewardCfgPPO,
+)
+
+task_registry.register(
+    "rotunbot_target_paper_sru_maze_sru_reward_baseline",
+    RotunbotTargetPaperSRUMaze,
+    RotunbotTargetPaperSRUMazeSRURewardCfg(),
+    RotunbotTargetPaperSRUMazeSRURewardCfgPPO(),
+)
+# END ROTUNBOT PAPER SRU MAZE SRU REWARD BASELINE

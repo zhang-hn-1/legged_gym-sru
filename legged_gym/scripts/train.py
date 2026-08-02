@@ -35,12 +35,38 @@ from datetime import datetime
 import isaacgym
 from legged_gym.envs import *
 from legged_gym.utils import get_args, task_registry
+from legged_gym.utils.torch_jit_compat import disable_torch_jit_gpu_fusion
 import torch
 
+
+JIT_COMPAT_RESULTS = disable_torch_jit_gpu_fusion()
+
+
 def train(args):
+    print("TORCH_JIT_COMPAT=", JIT_COMPAT_RESULTS)
     env, env_cfg = task_registry.make_env(name=args.task, args=args)
     ppo_runner, train_cfg = task_registry.make_alg_runner(env=env, name=args.task, args=args)
-    ppo_runner.learn(num_learning_iterations=train_cfg.runner.max_iterations, init_at_random_ep_len=True)
+    init_at_random_ep_len = bool(
+        getattr(
+            train_cfg.runner,
+            "init_at_random_ep_len",
+            True,
+        )
+    )
+
+    print(
+        "INIT_AT_RANDOM_EP_LEN=",
+        init_at_random_ep_len,
+    )
+
+    ppo_runner.learn(
+        num_learning_iterations=(
+            train_cfg.runner.max_iterations
+        ),
+        init_at_random_ep_len=(
+            init_at_random_ep_len
+        ),
+    )
 
 if __name__ == '__main__':
     args = get_args()

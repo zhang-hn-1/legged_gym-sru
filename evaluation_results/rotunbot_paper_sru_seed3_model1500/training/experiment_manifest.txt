@@ -1,0 +1,44 @@
+experiment=Rotunbot-Depth-Paper-SRU
+stage=formal-main-model
+seed=3
+num_envs=16
+num_steps_per_env=64
+max_iterations=1500
+expected_total_timesteps=819200
+depth_source=depth_meters
+depth_encoder_weight=vae_pretrain_new.pth
+depth_encoder_frozen=True
+depth_feature_shape=64x5x8
+actor_observation_dim=2573
+critic_observation_dim=5710
+critic_height_feature=zero_placeholder
+
+[legged_gym git]
+## feature/rotunbot-depth-camera...origin/feature/rotunbot-depth-camera
+ M legged_gym/envs/__init__.py
+ M legged_gym/envs/rotunbot/target_point/rotunbot_target_depth_config.py
+ M legged_gym/envs/rotunbot/target_point/rotunbot_target_sru_lh_config.py
+ M legged_gym/scripts/train.py
+?? legged_gym/envs/__init__.py.pre_paper_sru_task
+?? legged_gym/envs/rotunbot/target_point/paper_sru_depth_encoder.py
+?? legged_gym/envs/rotunbot/target_point/paper_sru_depth_encoder.py.before_fpn_key_fix
+?? legged_gym/envs/rotunbot/target_point/paper_sru_depth_encoder.py.before_torchvision_fix
+?? legged_gym/envs/rotunbot/target_point/rotunbot_target_paper_sru.py
+?? legged_gym/envs/rotunbot/target_point/rotunbot_target_paper_sru_config.py
+?? legged_gym/envs/rotunbot/target_point/rotunbot_target_paper_sru_config.py.before_formal_seed3
+?? legged_gym/envs/rotunbot/target_point/rotunbot_target_paper_sru_config.py.before_formal_training
+?? legged_gym/scripts/train_rotunbot_paper_sru.py
+?? legged_gym/scripts/train_rotunbot_paper_sru_formal.py
+
+[rsl_rl git]
+## feature/paper-sru-navigation
+ M rsl_rl/algorithms/ppo.py
+ M rsl_rl/modules/actor_critic_paper_sru.py
+ M rsl_rl/runners/on_policy_runner.py
+ M rsl_rl/storage/rollout_storage.py
+?? rsl_rl/algorithms/ppo.py.pre_paper_sru
+?? rsl_rl/modules/actor_critic_paper_sru.py.before_inference_dropout_fix
+?? rsl_rl/modules/actor_critic_paper_sru.py.broken_dropout_fix
+?? rsl_rl/modules/actor_critic_paper_sru.py.pre_paper_sru
+?? rsl_rl/runners/on_policy_runner.py.pre_paper_sru
+?? rsl_rl/storage/rollout_storage.py.pre_paper_sru

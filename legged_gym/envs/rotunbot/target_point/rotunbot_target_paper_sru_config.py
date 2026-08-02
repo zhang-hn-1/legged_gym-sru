@@ -5,9 +5,31 @@ from legged_gym.envs.rotunbot.target_point.rotunbot_target_depth_config import R
 class RotunbotTargetPaperSRUCfg(RotunbotTargetDepthCfg):
     class env(RotunbotTargetDepthCfg.env):
         num_envs = 16
-        num_observations = 2573
-        num_privileged_obs = 5710
+        num_observations = 5133
+        num_privileged_obs = 8270
         num_actions = 2
+
+    class depth(RotunbotTargetDepthCfg.depth):
+        # Paper Figure 2 and Rotunbot's STL agree that the cameras are
+        # mounted on the two stable side shells rigidly connected to the
+        # main axis (base_link), not on the rolling link1 shell.
+        num_cameras = 2
+        parent_body_name = "base_link"
+        mount_body = parent_body_name
+
+        left_position = [0.0, 0.3405, 0.0]
+        right_position = [0.0, -0.3405, 0.0]
+        left_rpy_deg = [0.0, 0.0, 0.0]
+        right_rpy_deg = [0.0, 0.0, 0.0]
+
+        baseline_m = 0.6810
+        baseline_source = "Rotunbot_base_link.STL_side_mount_faces"
+        baseline_verified_from_urdf = False
+        baseline_verified_from_stl = True
+
+        # The mount centres are inside Rotunbot's simplified spherical
+        # collision proxy, so collision geometry would self-occlude them.
+        use_collision_geometry = False
 
     class paper_sru:
         proprio_dim = 13
@@ -16,6 +38,9 @@ class RotunbotTargetPaperSRUCfg(RotunbotTargetDepthCfg):
         encoder_input_shape = (1, 40, 64)
         encoder_weight = r"/root/autodl-tmp/legged_workspace/official_sru/sru-navigation-sim/isaaclab_nav_task/navigation/assets/data/Policies/depth_encoder/vae_pretrain_new.pth"
         freeze_depth_encoder = True
+        # The original single virtual camera was centred at y=0, so the
+        # average preserves its symmetric prior while exposing both views.
+        fusion_initial_camera = "average"
 
 
 class RotunbotTargetPaperSRUCfgPPO(RotunbotTargetDepthCfgPPO):
@@ -29,7 +54,8 @@ class RotunbotTargetPaperSRUCfgPPO(RotunbotTargetDepthCfgPPO):
 
         image_input_dims = (64, 5, 8)
         height_input_dims = (64, 7, 7)
-        num_cameras = 1
+        num_cameras = 2
+        fusion_initial_camera = "average"
 
         rnn_type = "lstm_sru"
         rnn_hidden_size = 32

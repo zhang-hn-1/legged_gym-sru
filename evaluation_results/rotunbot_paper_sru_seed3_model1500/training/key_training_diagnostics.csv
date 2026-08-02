@@ -1,0 +1,16 @@
+metric,value
+reward_tag,Train/mean_reward
+first_100_mean,23.176283667087556
+last_100_mean,232.87370223999022
+last_100_std,3.4641820772969796
+best_rolling_50_reward,234.79708618164062
+best_rolling_50_iteration,1456
+final_200_iteration_slope,0.08970658688769466
+final_reward,222.4959259033203
+value_loss_final,281.5068359375
+value_loss_last_100_median,3.261072516441345
+value_loss_last_100_mean,101.13361191612668
+value_loss_last_100_p90,233.7854766845703
+value_loss_maximum,825.5117797851562
+episode_length_final,1601.7099609375
+episode_length_last_100_mean,1483.1311987304687

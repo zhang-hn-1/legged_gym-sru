@@ -1,0 +1,15 @@
+scene=pillars
+load_run=Jul31_15-52-31_formal_seed3_1p5m_steps
+checkpoint=1500
+video_path=/root/autodl-tmp/legged_workspace/legged_gym/logs/rotunbot_depth_paper_sru/Jul31_15-52-31_formal_seed3_1p5m_steps/visual_results/pillars_robot_rgb_depth.mp4
+csv_path=/root/autodl-tmp/legged_workspace/legged_gym/logs/rotunbot_depth_paper_sru/Jul31_15-52-31_formal_seed3_1p5m_steps/visual_results/pillars_episode.csv
+frames_written=1001
+control_dt=0.03999999910593033
+video_fps=25.00000055879356
+initial_goal_distance=11.0
+final_goal_distance=8.028134607006931
+minimum_goal_distance=8.018555503661398
+path_length=3.9750316417521274
+cumulative_reward=10.126642751973122
+success=False
+termination_step=None

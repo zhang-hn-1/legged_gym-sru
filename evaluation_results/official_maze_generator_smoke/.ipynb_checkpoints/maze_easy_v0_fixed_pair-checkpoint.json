@@ -1,0 +1,32 @@
+{
+  "terrain_name": "maze_easy_v0",
+  "terrain_seed": 3,
+  "difficulty": 0.5,
+  "component_count": 1,
+  "largest_component_id": 1,
+  "largest_component_size": 49636,
+  "start_index": [
+    3,
+    3
+  ],
+  "goal_index": [
+    297,
+    297
+  ],
+  "start_position": [
+    -14.7,
+    -14.7,
+    0.45
+  ],
+  "goal_position": [
+    14.700000000000003,
+    14.700000000000003
+  ],
+  "start_terrain_z": 0.0,
+  "goal_terrain_z": 0.0,
+  "path_steps": 588,
+  "path_length_meters": 58.800000000000004,
+  "euclidean_distance_meters": 41.577878733769,
+  "horizontal_scale": 0.1,
+  "vertical_scale": 0.005
+}

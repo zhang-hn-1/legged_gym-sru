@@ -1,0 +1,16 @@
+seed=3
+difficulty=0.5
+shape=(300, 300)
+dtype=int16
+minimum_height_units=0
+maximum_height_units=446
+maximum_height_meters=2.230000
+wall_cells=21600
+pit_cells=0
+ground_cells=68400
+valid_goal_cells=49636
+valid_spawn_cells=44772
+platform_cells=0
+npz_path=/root/autodl-tmp/legged_workspace/legged_gym/evaluation_results/official_maze_generator_smoke/maze_easy_v0_seed3_difficulty0.50.npz
+preview_path=/root/autodl-tmp/legged_workspace/legged_gym/evaluation_results/official_maze_generator_smoke/maze_easy_v0_seed3_difficulty0.50_preview.png
+maze_easy_v0_numpy=PASS

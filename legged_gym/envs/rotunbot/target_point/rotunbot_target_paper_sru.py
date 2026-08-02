@@ -14,9 +14,10 @@ class RotunbotTargetPaperSRU(RotunbotTargetDepth):
     PAPER_SRU_PROPRIO_DIM = 13
     PAPER_SRU_IMAGE_SHAPE = (64, 5, 8)
     PAPER_SRU_IMAGE_DIM = 64 * 5 * 8
+    PAPER_SRU_STEREO_IMAGE_DIM = 2 * PAPER_SRU_IMAGE_DIM
     PAPER_SRU_HEIGHT_DIM = 64 * 7 * 7
-    PAPER_SRU_ACTOR_OBS_DIM = 13 + 64 * 5 * 8
-    PAPER_SRU_CRITIC_OBS_DIM = 13 + 1 + 64 * 7 * 7 + 64 * 5 * 8
+    PAPER_SRU_ACTOR_OBS_DIM = 13 + PAPER_SRU_STEREO_IMAGE_DIM
+    PAPER_SRU_CRITIC_OBS_DIM = 13 + 1 + PAPER_SRU_HEIGHT_DIM + PAPER_SRU_STEREO_IMAGE_DIM
 
     def __init__(
         self,
@@ -130,22 +131,54 @@ class RotunbotTargetPaperSRU(RotunbotTargetDepth):
         # 保留原深度环境的相机刷新、历史状态和内部观测更新。
         super().compute_observations()
 
-        if not hasattr(self, "depth_meters"):
+        if not hasattr(self, "depth_history"):
             raise RuntimeError(
-                "RotunbotTargetDepth没有生成depth_meters。"
+                "RotunbotTargetDepth没有生成depth history。"
             )
 
         encoder = self._get_paper_sru_depth_encoder()
+        metric_depth = self.get_depth_meters()
 
         with torch.no_grad():
-            depth_features = encoder(self.depth_meters)
+            if metric_depth.dim() == 3:
+                depth_features = encoder(metric_depth)
+            elif metric_depth.dim() == 4:
+                batch_size, num_cameras, height, width = (
+                    metric_depth.shape
+                )
+                if num_cameras != 2:
+                    raise RuntimeError(
+                        "Dual Paper-SRU expects exactly two cameras."
+                    )
+                encoded_batch = encoder(
+                    metric_depth.reshape(
+                        batch_size * num_cameras,
+                        height,
+                        width,
+                    )
+                )
+                encoded_batch = encoded_batch.reshape(
+                    batch_size,
+                    num_cameras,
+                    *self.PAPER_SRU_IMAGE_SHAPE,
+                )
+                left_feature = encoded_batch[:, 0]
+                right_feature = encoded_batch[:, 1]
+            else:
+                raise RuntimeError(
+                    "Unexpected metric depth shape: "
+                    + str(tuple(metric_depth.shape))
+                )
+
+        if metric_depth.dim() == 4:
+            # Preserve the two frozen shared-encoder feature maps.  The
+            # trainable 128->64 fusion is owned by the policy, so PPO can
+            # optimize it end-to-end from the two camera views.
+            depth_features = encoded_batch
 
         self.paper_sru_depth_features = depth_features
 
-        depth_flat = depth_features.reshape(
-            self.num_envs,
-            self.PAPER_SRU_IMAGE_DIM,
-        )
+        depth_flat = depth_features.reshape(self.num_envs, -1)
 
         proprio = self._compute_paper_sru_proprio()
 
